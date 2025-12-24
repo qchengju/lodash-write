@@ -1,0 +1,29 @@
+{
+    "compilerOptions": {
+        // 基础配置（所有子项目共享）
+        "target": "ES2020", // 编译目标 ES 版本
+        "module": "ESNext", // 模块系统
+        "moduleResolution": "NodeNext", // 模块解析策略（适配 ESModule）
+        "strict": true, // 开启严格模式（必开，保证类型安全）
+        "esModuleInterop": true, // 兼容 CommonJS/ESModule
+        "skipLibCheck": true, // 跳过第三方库的类型检查（提升编译速度）
+        "forceConsistentCasingInFileNames": true, // 强制文件名大小写一致
+        "resolveJsonModule": true, // 支持导入 JSON 文件
+        "isolatedModules": true, // 确保每个文件都是独立模块（适配 Vite/Turbopack）
+        "noEmit": true, // 根目录不编译，仅作为配置模板
+        "paths": {},
+        // 类型声明文件目录
+        "typeRoots": ["./node_modules/@types", "./types"]
+    },
+    // 根目录不需要包含具体文件，子项目自己配置 include
+    "include": [],
+    "exclude": ["node_modules", "dist"],
+    "rules": {
+        "noImplicitAny": false,
+        "noUnusedLocals": false,
+        "noUnusedParameters": false,
+        "noFallthroughCasesInSwitch": false,
+        "noUncheckedIndexedAccess": false,
+        "noPropertyAccessFromIndexSignature": false
+    }
+}
